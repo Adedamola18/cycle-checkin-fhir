@@ -6,7 +6,7 @@ Concept demo. Generated data only. Not a medical device. Not affiliated with any
 
 | Phone app (`mobile/`) | Web demo and API (this folder) |
 | --- | --- |
-| ![Three phone screens: a saved check-in, a four-week history with a missing day drawn as a dashed ring, and what leaves the phone](docs/mobile.png) | ![The web check-in form beside the FHIR export it produces](docs/web.png) |
+| ![Three phone screens: today's check-in, a four-week history with missing days drawn as dashed rings, and what leaves the phone](docs/mobile.png) | ![The web check-in form beside the FHIR export it produces](docs/web.png) |
 | Saves on the phone first and sends when there is a connection | Shows the FHIR export next to the form while you type |
 
 Both apps validate with the same file, `src/lib/schema/check-in.ts`. The phone app holds a copy of it, and a test fails if the two differ.
