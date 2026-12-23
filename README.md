@@ -4,6 +4,8 @@ A daily cycle check-in where a phone app, a web form, an API and a FHIR export a
 
 Concept demo. Generated data only. Not a medical device. Not affiliated with any company.
 
+[Overview with clips of the app](https://cycle-checkin-concept.vercel.app) | [Working demo](https://cycle-checkin-demo.vercel.app) | [How answers are coded](https://cycle-checkin-demo.vercel.app/mapping)
+
 | Phone app (`mobile/`) | Web demo and API (this folder) |
 | --- | --- |
 | ![Three phone screens: today's check-in, a four-week history with missing days drawn as dashed rings, and what leaves the phone](docs/mobile.png) | ![The web check-in form beside the FHIR export it produces](docs/web.png) |
@@ -126,10 +128,11 @@ TEST_DATABASE_URL=postgres://user@localhost:5432/dbname npx vitest run src/lib/s
 
 ## Deploying
 
-Not deployed yet. Expected steps for a serverless host such as Vercel:
+On a serverless host such as Vercel:
 
-1. Create a Postgres database (Neon, Supabase or similar) and set `DATABASE_URL`.
-2. Deploy. The table is created on the first request.
+1. Create a Postgres database (Neon, Supabase or similar) and set `DATABASE_URL`. The tables are created on the first request.
+2. Set `CRON_SECRET` to a long random value. `vercel.json` calls `/api/reset` once a day, which puts the demo participant back to generated history that ends yesterday.
+3. Deploy.
 
 A hosted Postgres is required there. Without one, each serverless instance gets its own empty in-memory database and a saved check-in will seem to disappear.
 
