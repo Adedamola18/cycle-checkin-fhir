@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { addDays, utcToday } from "@/lib/dates";
 import { SCHEMA_VERSION } from "@/lib/schema/check-in";
 import { DEMO_PARTICIPANT_ID } from "@/lib/store";
@@ -7,6 +7,7 @@ import { GET as listCheckIns, POST as saveCheckIn } from "./check-ins/route";
 import { GET as getCycles } from "./cycles/route";
 import { GET as getCodeSystem } from "./export/code-system/route";
 import { GET as exportFhir } from "./export/fhir/route";
+import { GET as resetDemo } from "./reset/route";
 import { GET as getSchema } from "./schema/route";
 
 const participantId = `p_a${Date.now().toString(36)}`;
@@ -168,5 +169,36 @@ describe("static contract endpoints", () => {
   it("serves the local CodeSystem", async () => {
     const codeSystem = await (await getCodeSystem()).json();
     expect(codeSystem).toMatchObject({ resourceType: "CodeSystem", content: "complete" });
+  });
+});
+
+describe("GET /api/reset", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const reset = (authorization?: string) =>
+    resetDemo(new NextRequest("http://demo.test/api/reset", { headers: authorization ? { authorization } : {} }));
+  const demoDays = async () =>
+    (await (await listCheckIns(get(`/api/check-ins?participantId=${DEMO_PARTICIPANT_ID}`))).json()).data as { date: string }[];
+
+  it("refuses a request without the secret, and every request when no secret is set", async () => {
+    vi.stubEnv("CRON_SECRET", "");
+    expect((await reset("Bearer ")).status).toBe(401);
+    expect((await reset("Bearer undefined")).status).toBe(401);
+    vi.stubEnv("CRON_SECRET", "s3cret");
+    expect((await reset()).status).toBe(401);
+    expect((await reset("Bearer wrong")).status).toBe(401);
+  });
+
+  it("removes what visitors added to the demo participant and leaves others alone", async () => {
+    vi.stubEnv("CRON_SECRET", "s3cret");
+    await saveCheckIn(post(checkIn({ participantId: DEMO_PARTICIPANT_ID })));
+    await saveCheckIn(post(checkIn({ participantId: otherParticipant })));
+    expect((await demoDays()).some((day) => day.date === today)).toBe(true);
+
+    expect((await reset("Bearer s3cret")).status).toBe(200);
+    const days = await demoDays();
+    expect(days).toHaveLength(37);
+    expect(days.some((day) => day.date === today)).toBe(false);
+    const other = await (await listCheckIns(get(`/api/check-ins?participantId=${otherParticipant}&from=${today}`))).json();
+    expect(other.data).toHaveLength(1);
   });
 });

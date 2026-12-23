@@ -35,6 +35,8 @@ export interface CheckInStore {
   upsert(input: CheckInInput, editedAt?: string): Promise<{ checkIn: CheckIn; created: boolean }>;
   /** Oldest first. `from` and `to` are inclusive. */
   list(participantId: string, range?: { from?: string; to?: string }): Promise<CheckIn[]>;
+  /** Delete every check-in of one participant. */
+  clear(participantId: string): Promise<void>;
 }
 
 export const MIGRATIONS = [
@@ -104,6 +106,10 @@ export class PostgresCheckInStore implements CheckInStore {
     if (rows.length === 0) throw new StaleCheckInError(`A newer check-in is stored for ${input.date}`);
     const row = rows[0] as { created: boolean };
     return { checkIn: toCheckIn(row), created: row.created === true };
+  }
+
+  async clear(participantId: string) {
+    await this.db.query("delete from check_ins where participant_id = $1", [participantId]);
   }
 
   async list(participantId: string, range: { from?: string; to?: string } = {}) {

@@ -2,7 +2,7 @@ import { PostgresCheckInStore, type CheckInStore, type Queryable } from "./postg
 import { seedDemoParticipant } from "./seed";
 
 export { StaleCheckInError, type CheckInStore } from "./postgres";
-export { DEMO_PARTICIPANT_ID } from "./seed";
+export { DEMO_PARTICIPANT_ID, resetDemoParticipant } from "./seed";
 
 /**
  * One store per server process.
@@ -17,7 +17,8 @@ export { DEMO_PARTICIPANT_ID } from "./seed";
 const globalStore = globalThis as unknown as { __checkInStore?: Promise<CheckInStore> };
 
 async function connect(): Promise<Queryable> {
-  const url = process.env.DATABASE_URL;
+  // The second name is what Vercel sets when the hosted demo's database is connected with a prefix.
+  const url = process.env.DATABASE_URL ?? process.env.CYCLE_CHECKIN_DB_DATABASE_URL;
   if (url) {
     const { Pool } = await import("pg");
     return new Pool({ connectionString: url, max: 3 });

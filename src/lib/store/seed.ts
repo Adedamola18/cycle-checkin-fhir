@@ -98,3 +98,9 @@ export async function seedDemoParticipant(store: CheckInStore, now: Date = new D
   for (const checkIn of history) await store.upsert(checkIn, `${checkIn.date}T00:00:00Z`);
   return history.length;
 }
+
+/** Puts the demo participant back to freshly generated history that ends yesterday. */
+export async function resetDemoParticipant(store: CheckInStore, now: Date = new Date()): Promise<number> {
+  await store.clear(DEMO_PARTICIPANT_ID);
+  return seedDemoParticipant(store, now);
+}
