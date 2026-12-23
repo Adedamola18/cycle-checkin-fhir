@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+  One light theme. The flow ramp is the only saturated colour on the page and
+  it always means the same thing: how much bleeding was reported.
+*/
+@theme {
+  --color-paper: #fbfbff;
+  --color-surface: #ffffff;
+  --color-ink: #27282b;
+  --color-ink-soft: #5b5d66;
+  --color-line: #e2e4ef;
+  --color-line-strong: #7f8195;
+  --color-action: #404db5;
+  --color-alert: #a02338;
+  --color-alert-wash: #fdf0f2;
+  --color-mark: #fbf2d4;
+
+  --color-flow-none: #c9cbd9;
+  --color-flow-spotting: #edb8c4;
+  --color-flow-light: #de8499;
+  --color-flow-medium: #bf4465;
+  --color-flow-heavy: #7f1836;
+
+  /* Same type and weights as the phone app: nothing heavier than medium. */
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+  --font-weight-extrabold: 400;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+#output-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
+}
+
+/* A day or a question with no answer. Drawn, never left blank. */
+.hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-line-strong) 0 1.5px,
+    transparent 1.5px 5px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
