@@ -126,8 +126,8 @@ export function CheckInScreen({
   );
 
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
-      <ScrollView ref={scroll} contentContainerStyle={{ paddingTop: 14, paddingBottom: 32, paddingHorizontal: PAD }}>
+    <View style={{ flex: 1 }}>
+      <ScrollView ref={scroll} contentContainerStyle={{ paddingTop: 8, paddingBottom: 32, paddingHorizontal: PAD }}>
         <T accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX} style={styles.title}>
           {date === today ? S.todayTitle : formatDay(date)}
         </T>

@@ -1,5 +1,4 @@
 import { ScrollView, StyleSheet, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DEMO_PARTICIPANT_ID } from "@/lib/demo";
 import { S } from "../strings";
 import type { LocalCheckIn } from "../sync/outbox";
@@ -23,14 +22,13 @@ export function YourDataScreen({
   offline: boolean;
   onOffline: (on: boolean) => void;
 }) {
-  const insets = useSafeAreaInsets();
   const row = rows.find((candidate) => candidate.checkIn.date === today);
   const waiting = rows.filter((candidate) => candidate.state === "waiting").length;
   const refused = rows.filter((candidate) => candidate.state === "rejected").length;
 
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
-      <ScrollView contentContainerStyle={{ paddingTop: 14, paddingBottom: 24, paddingHorizontal: PAD }}>
+    <View style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={{ paddingTop: 8, paddingBottom: 24, paddingHorizontal: PAD }}>
         <T accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX} style={styles.title}>
           {S.dataTitle}
         </T>

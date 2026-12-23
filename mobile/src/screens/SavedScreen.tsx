@@ -1,5 +1,4 @@
 import { ScrollView, StyleSheet, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { formatDay } from "@/lib/dates";
 import { ANSWER_KEYS, type Answers, type CheckInInput } from "@/lib/schema/check-in";
 import { FLOW_LABELS, SEVERITY_LABELS, SYMPTOM_LABELS } from "@/lib/schema/labels";
@@ -76,10 +75,9 @@ export function SavedScreen({
   offline: boolean;
   onOffline: (on: boolean) => void;
 }) {
-  const insets = useSafeAreaInsets();
   const unanswered = ANSWER_KEYS.filter((key) => checkIn[key] === null).length;
   return (
-    <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ paddingTop: 14, paddingBottom: 24, paddingHorizontal: PAD }}>
+    <ScrollView contentContainerStyle={{ paddingTop: 8, paddingBottom: 24, paddingHorizontal: PAD }}>
       <View style={styles.hero}>
         <Drop flow={checkIn.flow} size={128} />
         <T accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX} style={styles.title}>

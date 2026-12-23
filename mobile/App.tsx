@@ -17,6 +17,7 @@ import { S } from "./src/strings";
 import type { LocalCheckIn } from "./src/sync/outbox";
 import { color } from "./src/theme";
 import { PAD, T } from "./src/ui/parts";
+import { Brand } from "./src/ui/Brand";
 import { TabBar, type Tab } from "./src/ui/TabBar";
 import { statusOf, useCheckIns } from "./src/useCheckIns";
 
@@ -125,6 +126,7 @@ function Main() {
 
   return (
     <View style={{ flex: 1 }}>
+      <Brand />
       <View style={{ flex: 1 }}>{screen(rows)}</View>
       <TabBar current={tab} onChange={changeTab} />
     </View>

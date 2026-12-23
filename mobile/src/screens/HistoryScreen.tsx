@@ -16,7 +16,6 @@ import { AnswerList, StatusLine } from "./SavedScreen";
 const CELL_MAX = 1.5;
 
 export function HistoryScreen({ rows, today, reachable, onEdit }: { rows: LocalCheckIn[]; today: string; reachable: boolean; onEdit: (date: string) => void }) {
-  const insets = useSafeAreaInsets();
   const [openDay, setOpenDay] = useState<string | null>(null);
   const byDate = new Map(rows.map((row) => [row.checkIn.date, row]));
   const days = calendarDays(today);
@@ -26,8 +25,8 @@ export function HistoryScreen({ rows, today, reachable, onEdit }: { rows: LocalC
   const name = (day: string) => (day === today ? S.today : formatDay(day));
 
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
-      <ScrollView contentContainerStyle={{ paddingTop: 14, paddingBottom: 28, paddingHorizontal: PAD }}>
+    <View style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={{ paddingTop: 8, paddingBottom: 28, paddingHorizontal: PAD }}>
         <T accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX} style={styles.title}>
           {S.historyTitle}
         </T>
@@ -148,15 +147,15 @@ function DaySheet({ day, title, row, reachable, onClose, onEdit }: { day: string
 const styles = StyleSheet.create({
   title: { fontFamily: font.title, fontSize: 31, letterSpacing: -0.4 },
   sub: { fontSize: 16, color: color.soft, marginTop: 6 },
-  calendar: { flexDirection: "row", flexWrap: "wrap", marginTop: 18, marginHorizontal: -8, rowGap: 3 },
+  calendar: { flexDirection: "row", flexWrap: "wrap", marginTop: 12, marginHorizontal: -8, rowGap: 1 },
   cell: { width: `${100 / 7}%` },
   weekday: { fontSize: 14, color: color.soft, textAlign: "center", paddingBottom: 4 },
   day: { minHeight: 72, alignItems: "center", paddingTop: 7, paddingBottom: 3, borderRadius: 14 },
   number: { fontSize: 15 },
-  legend: { flexDirection: "row", flexWrap: "wrap", columnGap: 18, rowGap: 6, marginTop: 14 },
+  legend: { flexDirection: "row", flexWrap: "wrap", columnGap: 18, rowGap: 4, marginTop: 8 },
   key: { flexDirection: "row", alignItems: "center", flexShrink: 1 },
   keyText: { fontSize: 15, color: color.soft, marginLeft: 6, flexShrink: 1 },
-  start: { marginTop: 20, paddingTop: 20, borderTopWidth: 1, borderTopColor: color.line },
+  start: { marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: color.line },
   startTitle: { fontFamily: font.title, fontSize: 23, lineHeight: 28 },
   sheet: { flexShrink: 1, backgroundColor: color.surface, borderTopLeftRadius: 28, borderTopRightRadius: 28, overflow: "hidden" },
   sheetHead: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 14 },

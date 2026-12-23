@@ -1,5 +1,6 @@
 /** Every string the app adds. Question, answer and scale labels come from core/schema/labels.ts. */
 export const S = {
+  appName: "Cycle check-in",
   loading: "Opening your check-ins",
   storageFailed: "Your check-ins could not be opened. Close the app and open it again.",
   todayTitle: "Today’s check-in",
